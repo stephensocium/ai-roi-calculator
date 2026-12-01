@@ -2,6 +2,8 @@
 
 The Socium calculator serves a static Vite build at [roi.sociumit.com](https://roi.sociumit.com/). Cloudflare manages DNS and the OVHcloud origin serves the application.
 
+See [OVHcloud hosting and release](docs/OVHCLOUD.md) for the live origin, operator notes, and verification overview. For local development, run `npm ci` and `npm run dev`. Build the static release with `npm run build` and check it with `npm run preview`.
+
 ## Build and stage
 
 1. Use the intended checked commit from `main` and Node 22.

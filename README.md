@@ -2,6 +2,10 @@
 
 Estimate annual labor savings, return on investment, and payback from contact center automation. The production calculator runs on OVHcloud at [roi.sociumit.com](https://roi.sociumit.com/).
 
+## Production hosting
+
+See [OVHcloud hosting and release](docs/OVHCLOUD.md) for the live origin, release procedure and verification.
+
 ## Develop locally
 
 Use Node 22 and the checked-in npm lockfile.
@@ -17,7 +21,7 @@ The calculator runs in the browser and needs no backend or environment variables
 
 ## Release and embed
 
-Follow the [OVHcloud release guide](DEPLOYMENT_GUIDE.md) to stage the checked static build. Use the canonical URL for links and embeds.
+Build the static application from the checked source with `npm ci` and `npm run build`. Follow the [OVHcloud release guide](DEPLOYMENT_GUIDE.md) to stage the checked static build. Use the canonical URL for links and embeds.
 
 ```html
 <iframe
