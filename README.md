@@ -1,81 +1,33 @@
 # AI Contact Center ROI Calculator
 
+Estimate annual labor savings, return on investment, and payback from contact center automation. The production calculator runs on OVHcloud at [roi.sociumit.com](https://roi.sociumit.com/).
+
 ## Production hosting
 
 See [OVHcloud hosting and release](docs/OVHCLOUD.md) for the live origin, release procedure and verification.
 
+## Develop locally
 
-Calculate annual labor cost savings from AI automation in contact centers.
-
-## Release
-
-Build the static application from the checked source with `npm ci` and `npm run build`. Follow the [deployment guide](DEPLOYMENT_GUIDE.md) for the OVHcloud release.
-
-## 🛠️ Local Development
+Use Node 22 and the checked-in npm lockfile.
 
 ```bash
-# Install dependencies
-npm install
-
-# Run development server
+npm ci
 npm run dev
-
-# Build for production
 npm run build
-
-# Preview production build
 npm run preview
 ```
 
-## 📝 Customization
+The calculator runs in the browser and needs no backend or environment variables. Edit `src/App.jsx` to change default inputs, calculations, or branding.
 
-Edit `/src/App.jsx` to customize:
-- Default values
-- Company branding
-- Additional metrics
-- Styling and colors
+## Release and embed
 
-## Public calculator
-
-Open [roi.sociumit.com](https://roi.sociumit.com/).
-
-## 📊 Features
-
-- ✅ Real-time ROI calculations
-- ✅ Adjustable containment rate slider
-- ✅ FTE savings calculation
-- ✅ Executive summary generation
-- ✅ Fully responsive design
-- ✅ No backend required - runs entirely in browser
-
-## 🔒 Environment Variables
-
-This calculator runs entirely client-side and requires no environment variables or backend services.
-
-## 📱 Embedding
-
-To embed in another site:
+Build the static application from the checked source with `npm ci` and `npm run build`. Follow the [OVHcloud release guide](DEPLOYMENT_GUIDE.md) to stage the checked static build. Use the canonical URL for links and embeds.
 
 ```html
-<iframe 
+<iframe
   src="https://roi.sociumit.com/"
-  width="100%" 
-  height="1200px" 
-  frameborder="0"
+  width="100%"
+  height="1200"
+  title="Socium AI Contact Center ROI Calculator"
 ></iframe>
 ```
-
-## 🎨 Branding
-
-Update the footer in `src/App.jsx` line 347:
-```jsx
-<p>Socium IT | AI Contact Center ROI Calculator | {new Date().getFullYear()}</p>
-```
-
-## 📧 Support
-
-Questions? Contact Stephen Hancock II at Socium IT.
-
----
-
-**Built with:** React + Vite + Tailwind CSS + Lucide Icons

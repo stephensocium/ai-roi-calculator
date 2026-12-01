@@ -1,6 +1,6 @@
 # Socium AI ROI Calculator on OVHcloud
 
-The live calculator at [roi.sociumit.com](https://roi.sociumit.com/) is a static Vite site served by Nginx on OVHcloud. Calculations run in the browser.
+The live calculator at [roi.sociumit.com](https://roi.sociumit.com/) is a static Vite site served by Nginx on OVHcloud. Calculations run in the browser. Release the checked static build with the [OVHcloud release guide](../DEPLOYMENT_GUIDE.md).
 
 ## Develop and release
 
@@ -14,4 +14,4 @@ Check the live build and change a calculator input on desktop and mobile. Confir
 
 ## Previous provider
 
-The former Vercel deployment is paused.
+The former Vercel deployment is paused and disconnected from Git.
