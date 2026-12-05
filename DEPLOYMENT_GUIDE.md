@@ -1,15 +1,9 @@
-# Release the ROI calculator on OVHcloud
+# Release the Socium ROI Calculator
 
-The Socium calculator serves a static Vite build at [roi.sociumit.com](https://roi.sociumit.com/). Cloudflare manages DNS and the OVHcloud origin serves the application.
+Stephen’s Socium + Vigilis Cloudflare account serves the static Vite application at [roi.sociumit.com](https://roi.sociumit.com/). The Worker is named `socium-roi-calculator`. Calculations and embeds run in the browser.
 
-See [OVHcloud hosting and release](docs/OVHCLOUD.md) for the live origin, operator notes, and verification overview. For local development, run `npm ci` and `npm run dev`. Build the static release with `npm run build` and check it with `npm run preview`.
+1. Check out the reviewed commit and run `./deploy.sh` with Node 22. It installs the locked dependencies and builds `dist/`.
+2. Use an authorized deployment credential for the Socium + Vigilis account. Set `CLOUDFLARE_ACCOUNT_ID` to that account and run `npx --no-install wrangler deploy` from this directory.
+3. On mobile and desktop, open the calculator and change Monthly Interaction Volume from 20,000 to 40,000. With the other defaults, Net Annual Savings changes from $50,000 to $160,000. Check the JavaScript and stylesheet load and responses carry `X-Aumata-Origin: cloudflare`.
 
-## Build and stage
-
-1. Use the intended checked commit from `main` and Node 22.
-2. Run `npm ci` and `npm run build` to produce `dist/`. The `deploy.sh` helper runs these local build steps.
-3. Stage `dist/` in the existing OVHcloud calculator release. Keep the previous verified bundle available for rollback.
-4. Verify trusted HTTPS, the `X-Aumata-Origin: ovh` header, and the delivered frontend assets. In desktop and mobile views, change Monthly Interaction Volume from 20,000 to 40,000. Net Annual Savings should change from $50,000 to $160,000 with the other defaults.
-5. Switch the existing OVHcloud release to the checked bundle. Repeat the public browser checks and use the previous bundle if they fail.
-
-Keep the former Vercel project paused and disconnected from Git. The `vercel.json` configuration disables Git deployments. Use the OVHcloud release and the canonical URL for future changes.
+Use the Worker’s previous verified deployment for rollback. Keep the OVH release archive for recovery and the old Vercel project disconnected. Keep Workers preview URLs disabled and retain the canonical URL for embeds.
